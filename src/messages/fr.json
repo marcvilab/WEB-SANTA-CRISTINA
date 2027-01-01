@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "siteTitle": "cristinencs. — Guide local de Santa Cristina d'Aro",
+    "siteDescription": "Guide indépendant de Santa Cristina d'Aro : agenda vérifié, itinéraires dans les Gavarres et le Carrilet, criques de l'Ardenya et vie locale."
+  },
+  "nav": {
+    "menu": "Menu",
+    "events": "Agenda",
+    "nature": "Nature et criques",
+    "routes": "Itinéraires",
+    "history": "Histoire et hameaux",
+    "live": "Vivre au village",
+    "guides": "Guides",
+    "search": "Rechercher",
+    "searchShortcut": "⌘K",
+    "themeToggle": "Changer le thème clair/sombre",
+    "language": "Langue"
+  },
+  "hero": {
+    "headline": "Guide local de Santa Cristina d'Aro",
+    "subtitle": "Gavarres, Ardenya, criques et vie de village. Sélection rigoureuse avec sources officielles, sans classements payants.",
+    "todayBadge": "Aujourd'hui",
+    "verifiedNotice": "Prochains événements vérifiés",
+    "lastVerified": "Dernière vérification",
+    "officialAgendaCta": "Voir l'agenda officiel"
+  },
+  "quickDecide": {
+    "title": "Décider en une minute",
+    "today": "Aujourd'hui / À venir",
+    "weekend": "Ce week-end",
+    "kids": "En famille",
+    "active": "À pied ou à vélo",
+    "resident": "Vivre au village"
+  },
+  "dayInTown": {
+    "title": "Une journée à Santa Cristina",
+    "morning": "Matin",
+    "morningText": "Balade ou sortie à vélo sur la Voie Verte du Carrilet depuis l'ancienne gare.",
+    "midday": "Midi",
+    "middayText": "Baignade ou promenade sous les pins dans les criques de l'Ardenya (Canyet, Canyerets ou Vallpresona).",
+    "afternoon": "Après-midi",
+    "afternoonText": "Patrimoine à Romanyà de la Selva (Cova d'en Daina), Bell-lloc ou les dioramas de Solius.",
+    "evening": "Soirée",
+    "eveningText": "Spectacle, musique ou activité culturelle à l'Espai Ridaura et à la bibliothèque."
+  },
+  "guides": {
+    "title": "Guides pratiques",
+    "lead": "Itinéraires et informations pratiques vérifiées pour découvrir la commune à votre rythme.",
+    "hours48Title": "48 heures à Santa Cristina d'Aro",
+    "hours48Toggle": "Voir l'itinéraire",
+    "day1Title": "Jour 1 · Vall d'Aro, Carrilet et centre",
+    "day1Text": "Matinée à vélo ou à pied sur le Carrilet, midi au centre historique et après-midi culturel à l'Espai Ridaura ou à Bell-lloc.",
+    "day2Title": "Jour 2 · Les Gavarres, Solius et l'Ardenya",
+    "day2Text": "Matinée parmi les mégalithes à Romanyà de la Selva, visite à Solius et route GI-682 vers les criques de l'Ardenya."
+  },
+  "explore": {
+    "title": "Explorer la commune",
+    "sampleBadge": "Échantillon v1"
+  },
+  "events": {
+    "title": "Agenda",
+    "lead": "Événements vérifiés avec le programme municipal. Chaque fiche indique le statut, l'heure locale (Europe/Madrid) et la source officielle.",
+    "statusScheduled": "Programmé",
+    "statusPostponed": "Reporté",
+    "statusCancelled": "Annulé",
+    "priceFree": "Gratuit",
+    "priceUnknown": "Tarif non précisé",
+    "sourceLabel": "Source officielle",
+    "verifiedAtLabel": "Vérifié",
+    "noTodayFallback": "Aucun événement mis en avant aujourd'hui. Voici une idée permanente :"
+  },
+  "routes": {
+    "title": "Itinéraires et Carrilet",
+    "distance": "Distance",
+    "elevation": "Dénivelé",
+    "duration": "Durée",
+    "difficulty": "Difficulté",
+    "easy": "Facile",
+    "moderate": "Modérée",
+    "hard": "Exigeante",
+    "childrenYes": "Adapté aux enfants",
+    "childrenNo": "Déconseillé aux jeunes enfants",
+    "strollersYes": "Accessible aux poussettes",
+    "strollersNo": "Non adapté aux poussettes"
+  },
+  "places": {
+    "natureTitle": "Nature, Gavarres et criques",
+    "accessLabel": "Accès depuis le centre",
+    "seasonalLabel": "Avis saisonnier"
+  },
+  "live": {
+    "marketTitle": "Marché hebdomadaire",
+    "marketText": "Tous les samedis de 8 h 00 à 14 h 00 sur la Plaça del Mercat (selon l'agenda municipal).",
+    "facilitiesTitle": "Équipements et services vérifiés"
+  },
+  "search": {
+    "placeholder": "Rechercher événements, itinéraires, criques…",
+    "empty": "Saisissez un mot-clé pour rechercher dans le guide.",
+    "noResults": "Aucun résultat trouvé.",
+    "close": "Fermer"
+  },
+  "footer": {
+    "tagline": "Guide local indépendant de Santa Cristina d'Aro. Édité avec l'appui de l'IA et vérification humaine. Sans classements payants.",
+    "disclaimer": "Site non officiel de la mairie de Santa Cristina d'Aro.",
+    "transparency": "Transparence et méthodologie",
+    "legalNotice": "Mentions légales",
+    "privacy": "Confidentialité",
+    "cookies": "Cookies",
+    "photoCredit": "Toutes les photographies disposent d'une licence libre vérifiée et d'une attribution."
+  },
+  "cookies": {
+    "bannerText": "L'analyse d'audience est désactivée par défaut. Elle ne sera activée qu'avec votre accord lorsqu'un identifiant vérifié sera configuré.",
+    "accept": "Accepter",
+    "reject": "Refuser"
+  }
+}

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, siteConfig, type Locale } from '../../../config/site';
+import { getMessages, CATEGORY_PATHS, SECTION_SEGMENTS } from '../../../i18n/messages';
+import { getRoutes } from '../../../lib/data';
+import { resolveMediaUrl } from '../../../lib/media-url';
+import type { RouteItem } from '../../../lib/schemas';
+
+export function getStaticPaths() {
+  const routes = getRoutes(false);
+  const paths: Array<{ params: { lang: Locale; routesSegment: string; slug: string }; props: { route: RouteItem } }> = [];
+  for (const route of routes) {
+    for (const lang of SUPPORTED_LOCALES) {
+      paths.push({
+        params: { lang, routesSegment: SECTION_SEGMENTS.routes[lang], slug: route.slugs[lang] },
+        props: { route },
+      });
+    }
+  }
+  return paths;
+}
+
+const locale = Astro.params.lang as Locale;
+const { route } = Astro.props as { route: RouteItem };
+const t = getMessages(locale);
+
+const alternates = {
+  ca: `${CATEGORY_PATHS.ca.routes}${route.slugs.ca}/`,
+  es: `${CATEGORY_PATHS.es.routes}${route.slugs.es}/`,
+  en: `${CATEGORY_PATHS.en.routes}${route.slugs.en}/`,
+  fr: `${CATEGORY_PATHS.fr.routes}${route.slugs.fr}/`,
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${route.title[locale]} · ${siteConfig.brandName}`}
+  description={route.summary[locale]}
+  alternates={alternates}
+>
+  <article class="section">
+    <div class="wrap" style="max-width:860px;">
+      <h1>{route.title[locale]}</h1>
+      <p class="hero-sub">{route.summary[locale]}</p>
+
+      <div style="margin:20px 0;">
+        <img
+          src={resolveMediaUrl(route.media.src)}
+          alt={route.media.alt[locale]}
+          style="width:100%;max-height:420px;object-fit:cover;border-radius:12px;border:1px solid var(--line);"
+        />
+        <p class="media-credit">
+          Foto: {route.media.author} · {route.media.license} (
+          <a href={route.media.sourceUrl} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>)
+        </p>
+      </div>
+
+      <dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px;margin:20px 0;">
+        <div><dt><strong>{t.routes.distance}</strong></dt><dd style="margin:4px 0 0;">{route.distanceKm} km</dd></div>
+        <div><dt><strong>{t.routes.elevation}</strong></dt><dd style="margin:4px 0 0;">+{route.elevationGainM} m</dd></div>
+        <div><dt><strong>{t.routes.duration}</strong></dt><dd style="margin:4px 0 0;">{route.durationMinutes} min</dd></div>
+        <div><dt><strong>{t.routes.difficulty}</strong></dt><dd style="margin:4px 0 0;">{t.routes[route.difficulty]}</dd></div>
+      </dl>
+
+      <div class="pill-row" style="margin-bottom:20px;">
+        <span class="tag">{route.suitableForChildren ? t.routes.childrenYes : t.routes.childrenNo}</span>
+        <span class="tag">{route.suitableForStrollers ? t.routes.strollersYes : t.routes.strollersNo}</span>
+      </div>
+
+      <p>{route.body[locale]}</p>
+      <p><strong>{t.places.accessLabel}:</strong> {route.accessNote[locale]} ({route.startPoint})</p>
+      <p>
+        <strong>{t.events.sourceLabel}:</strong>{' '}
+        <a href={route.sourceUrl} target="_blank" rel="noopener noreferrer">{route.sourceUrl}</a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>

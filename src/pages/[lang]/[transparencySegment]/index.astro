@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, siteConfig, type Locale } from '../../../config/site';
+import { getMessages, CATEGORY_PATHS, SECTION_SEGMENTS } from '../../../i18n/messages';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({
+    params: { lang, transparencySegment: SECTION_SEGMENTS.transparency[lang] },
+  }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+const alternates = {
+  ca: CATEGORY_PATHS.ca.transparency,
+  es: CATEGORY_PATHS.es.transparency,
+  en: CATEGORY_PATHS.en.transparency,
+  fr: CATEGORY_PATHS.fr.transparency,
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t.footer.transparency} · ${siteConfig.brandName}`}
+  description={t.footer.tagline}
+  alternates={alternates}
+>
+  <section class="section">
+    <div class="wrap" style="max-width:860px;">
+      <h1>{t.footer.transparency}</h1>
+      <p class="hero-sub">{t.footer.tagline}</p>
+      <p><strong>{t.footer.disclaimer}</strong></p>
+      <p>{t.footer.photoCredit}</p>
+    </div>
+  </section>
+</BaseLayout>

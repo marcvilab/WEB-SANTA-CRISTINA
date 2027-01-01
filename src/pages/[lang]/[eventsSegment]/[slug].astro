@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, siteConfig, type Locale } from '../../../config/site';
+import { getMessages, CATEGORY_PATHS, SECTION_SEGMENTS } from '../../../i18n/messages';
+import { getEvents } from '../../../lib/data';
+import type { EventItem } from '../../../lib/schemas';
+
+export function getStaticPaths() {
+  const events = getEvents(false);
+  const paths: Array<{ params: { lang: Locale; eventsSegment: string; slug: string }; props: { event: EventItem } }> = [];
+  for (const event of events) {
+    for (const lang of SUPPORTED_LOCALES) {
+      paths.push({
+        params: { lang, eventsSegment: SECTION_SEGMENTS.events[lang], slug: event.slugs[lang] },
+        props: { event },
+      });
+    }
+  }
+  return paths;
+}
+
+const locale = Astro.params.lang as Locale;
+const { event } = Astro.props as { event: EventItem };
+const t = getMessages(locale);
+
+const alternates = {
+  ca: `${CATEGORY_PATHS.ca.events}${event.slugs.ca}/`,
+  es: `${CATEGORY_PATHS.es.events}${event.slugs.es}/`,
+  en: `${CATEGORY_PATHS.en.events}${event.slugs.en}/`,
+  fr: `${CATEGORY_PATHS.fr.events}${event.slugs.fr}/`,
+};
+
+const statusLabel =
+  event.status === 'cancelled'
+    ? t.events.statusCancelled
+    : event.status === 'postponed'
+      ? t.events.statusPostponed
+      : t.events.statusScheduled;
+
+const priceText =
+  event.priceStatus === 'free'
+    ? t.events.priceFree
+    : event.priceStatus === 'paid' && event.priceLabel
+      ? event.priceLabel[locale]
+      : t.events.priceUnknown;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: event.title[locale],
+  startDate: event.sessions[0].startLocal,
+  eventStatus:
+    event.status === 'cancelled'
+      ? 'https://schema.org/EventCancelled'
+      : event.status === 'postponed'
+        ? 'https://schema.org/EventPostponed'
+        : 'https://schema.org/EventScheduled',
+  location: {
+    '@type': 'Place',
+    name: event.venue,
+    address: event.municipalityArea,
+  },
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${event.title[locale]} · ${siteConfig.brandName}`}
+  description={event.summary[locale]}
+  alternates={alternates}
+  jsonLd={jsonLd}
+>
+  <article class="section">
+    <div class="wrap" style="max-width:860px;">
+      <span class={`tag ${event.status !== 'scheduled' ? 'tag-accent' : ''}`}>{statusLabel}</span>
+      <h1 style="margin:12px 0;">{event.title[locale]}</h1>
+      <p class="hero-sub">{event.summary[locale]}</p>
+
+      {event.statusNote && (
+        <p class="tag tag-warn" style="margin-top:14px;">{event.statusNote[locale]}</p>
+      )}
+
+      <dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:28px 0;padding:18px;border:1px solid var(--line);border-radius:12px;">
+        <div>
+          <dt><strong>{t.events.title}</strong></dt>
+          <dd style="margin:4px 0 0;">{event.sessions[0].startLocal.slice(0, 16).replace('T', ' ')} ({siteConfig.timezone})</dd>
+        </div>
+        <div>
+          <dt><strong>Lloc / Venue</strong></dt>
+          <dd style="margin:4px 0 0;">{event.venue}</dd>
+        </div>
+        <div>
+          <dt><strong>Preu / Price</strong></dt>
+          <dd style="margin:4px 0 0;">{priceText}</dd>
+        </div>
+        <div>
+          <dt><strong>{t.events.verifiedAtLabel}</strong></dt>
+          <dd style="margin:4px 0 0;">{event.lastVerifiedAt.slice(0, 10)}</dd>
+        </div>
+      </dl>
+
+      <p>
+        <strong>{t.events.sourceLabel}:</strong>{' '}
+        <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer">{event.sourceUrl}</a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>

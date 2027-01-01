@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "siteTitle": "cristinencs. — Local guide to Santa Cristina d'Aro",
+    "siteDescription": "Independent guide to Santa Cristina d'Aro: verified events, Gavarres and Carrilet trails, Ardenya coves, and local life."
+  },
+  "nav": {
+    "menu": "Menu",
+    "events": "Events",
+    "nature": "Nature & coves",
+    "routes": "Routes",
+    "history": "History & villages",
+    "live": "Local life",
+    "guides": "Guides",
+    "search": "Search",
+    "searchShortcut": "⌘K",
+    "themeToggle": "Toggle light/dark theme",
+    "language": "Language"
+  },
+  "hero": {
+    "headline": "Local guide to Santa Cristina d'Aro",
+    "subtitle": "Gavarres, Ardenya, hidden coves, and village life. Curated with official sources, no paid rankings.",
+    "todayBadge": "Today",
+    "verifiedNotice": "Upcoming verified events",
+    "lastVerified": "Last verified",
+    "officialAgendaCta": "View official agenda"
+  },
+  "quickDecide": {
+    "title": "Decide in one minute",
+    "today": "Today / Upcoming",
+    "weekend": "This weekend",
+    "kids": "With kids",
+    "active": "On foot or by bike",
+    "resident": "Living in town"
+  },
+  "dayInTown": {
+    "title": "A day in Santa Cristina",
+    "morning": "Morning",
+    "morningText": "Easy walk or bike ride along the Carrilet Greenway starting at the former station.",
+    "midday": "Midday",
+    "middayText": "Swim or pine-shaded stroll at the Ardenya coves (Canyet, Canyerets, or Vallpresona).",
+    "afternoon": "Afternoon",
+    "afternoonText": "Heritage in Romanyà de la Selva (Cova d'en Daina), Bell-lloc, or the Solius dioramas.",
+    "evening": "Evening",
+    "eveningText": "Live music, theatre, or cultural events at Espai Ridaura and the library."
+  },
+  "guides": {
+    "title": "Practical guides",
+    "lead": "Verified itineraries and practical info to explore the municipality at your own pace.",
+    "hours48Title": "48 hours in Santa Cristina d'Aro",
+    "hours48Toggle": "View itinerary",
+    "day1Title": "Day 1 · Vall d'Aro, Carrilet & town centre",
+    "day1Text": "Morning walk or ride on the Carrilet, midday in the old centre, and cultural afternoon at Espai Ridaura or Bell-lloc.",
+    "day2Title": "Day 2 · Les Gavarres, Solius & Ardenya",
+    "day2Text": "Morning among megaliths in Romanyà de la Selva, visit to Solius, and coastal drive along GI-682 to the Ardenya coves."
+  },
+  "explore": {
+    "title": "Explore the municipality",
+    "sampleBadge": "Sample v1"
+  },
+  "events": {
+    "title": "Events",
+    "lead": "Events cross-checked with the municipal programme. Every entry shows status, local time (Europe/Madrid), and official source.",
+    "statusScheduled": "Scheduled",
+    "statusPostponed": "Postponed",
+    "statusCancelled": "Cancelled",
+    "priceFree": "Free",
+    "priceUnknown": "Price not specified",
+    "sourceLabel": "Official source",
+    "verifiedAtLabel": "Verified",
+    "noTodayFallback": "No featured event for today. Here is a permanent plan:"
+  },
+  "routes": {
+    "title": "Routes & Carrilet",
+    "distance": "Distance",
+    "elevation": "Elevation gain",
+    "duration": "Duration",
+    "difficulty": "Difficulty",
+    "easy": "Easy",
+    "moderate": "Moderate",
+    "hard": "Challenging",
+    "childrenYes": "Suitable for children",
+    "childrenNo": "Not recommended for young children",
+    "strollersYes": "Stroller-friendly",
+    "strollersNo": "Not suitable for strollers"
+  },
+  "places": {
+    "natureTitle": "Nature, Gavarres & coves",
+    "accessLabel": "How to get there from town",
+    "seasonalLabel": "Seasonal notice"
+  },
+  "live": {
+    "marketTitle": "Weekly market",
+    "marketText": "Every Saturday from 08:00 to 14:00 at Plaça del Mercat (per municipal agenda).",
+    "facilitiesTitle": "Verified facilities & services"
+  },
+  "search": {
+    "placeholder": "Search events, routes, coves, or villages…",
+    "empty": "Type a keyword to search the guide.",
+    "noResults": "No results found.",
+    "close": "Close"
+  },
+  "footer": {
+    "tagline": "Independent local guide to Santa Cristina d'Aro. AI-assisted curation with human verification. No paid rankings.",
+    "disclaimer": "Not an official website of Santa Cristina d'Aro Town Council.",
+    "transparency": "Transparency & methodology",
+    "legalNotice": "Legal notice",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "photoCredit": "All photographs carry verified open licences and attribution."
+  },
+  "cookies": {
+    "bannerText": "Analytics is disabled by default. It will only activate with your consent once a verified measurement ID is configured.",
+    "accept": "Accept",
+    "reject": "Reject"
+  }
+}

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, siteConfig, type Locale } from '../../../config/site';
+import { getMessages, CATEGORY_PATHS, SECTION_SEGMENTS } from '../../../i18n/messages';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({
+    params: { lang, liveSegment: SECTION_SEGMENTS.live[lang] },
+  }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+const alternates = {
+  ca: CATEGORY_PATHS.ca.live,
+  es: CATEGORY_PATHS.es.live,
+  en: CATEGORY_PATHS.en.live,
+  fr: CATEGORY_PATHS.fr.live,
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t.nav.live} · ${siteConfig.brandName}`}
+  description={t.meta.siteDescription}
+  alternates={alternates}
+>
+  <section class="section">
+    <div class="wrap" style="max-width:860px;">
+      <h1>{t.nav.live}</h1>
+      <p class="hero-sub">{t.footer.disclaimer}</p>
+
+      <article class="card" style="margin-top:24px;">
+        <h2>{t.live.marketTitle}</h2>
+        <p>{t.live.marketText}</p>
+      </article>
+
+      <article class="card" style="margin-top:24px;">
+        <h2>{t.live.facilitiesTitle}</h2>
+        <ul>
+          <li><strong>Ajuntament:</strong> Plaça de Catalunya, 1 · Tel. 972 837 010 · <a href={siteConfig.officialSources.municipality} target="_blank" rel="noopener noreferrer">santacristina.cat</a></li>
+          <li><strong>Oficina de Turisme:</strong> Carrer de l'Estació, 4 · Tel. 972 057 865 · <a href={siteConfig.officialSources.tourism} target="_blank" rel="noopener noreferrer">visitsantacristina.cat</a></li>
+          <li><strong>Espai Ridaura:</strong> Carrer Plataneda, 1 · Tel. 972 057 857</li>
+          <li><strong>Zona Jove:</strong> Carrer Doctor Casals, 45</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

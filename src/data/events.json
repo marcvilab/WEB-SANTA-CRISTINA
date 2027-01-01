@@ -1,0 +1,199 @@
+[
+  {
+    "eventId": "concert-cap-dany-osv-2027",
+    "slugs": {
+      "ca": "concert-cap-dany-osv-2027",
+      "es": "concierto-ano-nuevo-osv-2027",
+      "en": "new-year-concert-osv-2027",
+      "fr": "concert-nouvel-an-osv-2027"
+    },
+    "title": {
+      "ca": "Concert de Cap d'Any — Orquestra Simfònica del Vallès",
+      "es": "Concierto de Año Nuevo — Orquestra Simfònica del Vallès",
+      "en": "New Year's Concert — Orquestra Simfònica del Vallès",
+      "fr": "Concert du Nouvel An — Orquestra Simfònica del Vallès"
+    },
+    "summary": {
+      "ca": "Festival de valsos, polques i danses amb l'OSV, Guillem Batllori i direcció de Xavier Puig a l'Espai Ridaura.",
+      "es": "Festival de valses, polcas y danzas con la OSV, Guillem Batllori y dirección de Xavier Puig en el Espai Ridaura.",
+      "en": "Festival of waltzes, polkas and dances with the OSV, Guillem Batllori and conductor Xavier Puig at Espai Ridaura.",
+      "fr": "Festival de valses, polkas et danses avec l'OSV, Guillem Batllori et direction de Xavier Puig à l'Espai Ridaura."
+    },
+    "venue": "Espai Ridaura (C/ Plataneda, 1)",
+    "municipalityArea": "Santa Cristina d'Aro",
+    "priceStatus": "paid",
+    "priceLabel": {
+      "ca": "20 €",
+      "es": "20 €",
+      "en": "€20",
+      "fr": "20 €"
+    },
+    "status": "scheduled",
+    "sourceUrl": "https://santacristina.cat/actualitat/agenda-mes/",
+    "lastVerifiedAt": "2026-12-31T17:00:00+01:00",
+    "sourceHash": "osv-2027-v1",
+    "sessions": [
+      {
+        "sessionId": "osv-2027-s1",
+        "startLocal": "2027-01-03T18:00:00+01:00",
+        "endLocal": "2027-01-03T20:00:00+01:00",
+        "crossesMidnight": false
+      }
+    ],
+    "draft": false
+  },
+  {
+    "eventId": "revetlla-cap-dany-2027",
+    "slugs": {
+      "ca": "revetlla-cap-dany-2027",
+      "es": "verbena-fin-de-ano-2027",
+      "en": "new-years-eve-party-2027",
+      "fr": "reveillon-nouvel-an-2027"
+    },
+    "title": {
+      "ca": "Revetlla de Cap d'Any a l'Espai Ridaura",
+      "es": "Verbena de Fin de Año en el Espai Ridaura",
+      "en": "New Year's Eve Party at Espai Ridaura",
+      "fr": "Réveillon du Nouvel An à l'Espai Ridaura"
+    },
+    "summary": {
+      "ca": "Obertura de portes a les 23:30 h, dotze campanades i sessió de DJ a partir de les 00:30 h.",
+      "es": "Apertura de puertas a las 23:30 h, doce campanadas y sesión de DJ a partir de las 00:30 h.",
+      "en": "Doors open at 23:30, midnight chimes and DJ session from 00:30 onwards.",
+      "fr": "Ouverture des portes à 23 h 30, douze coups de minuit et DJ dès 00 h 30."
+    },
+    "venue": "Espai Ridaura (C/ Plataneda, 1)",
+    "municipalityArea": "Santa Cristina d'Aro",
+    "priceStatus": "unknown",
+    "status": "scheduled",
+    "sourceUrl": "https://santacristina.cat/actualitat/agenda-mes/",
+    "lastVerifiedAt": "2026-12-31T17:00:00+01:00",
+    "sourceHash": "revetlla-2027-v1",
+    "sessions": [
+      {
+        "sessionId": "revetlla-2027-s1",
+        "startLocal": "2026-12-31T23:30:00+01:00",
+        "endLocal": "2027-01-01T04:00:00+01:00",
+        "crossesMidnight": true
+      }
+    ],
+    "draft": false
+  },
+  {
+    "eventId": "reis-orient-2027",
+    "slugs": {
+      "ca": "arribada-reis-orient-2027",
+      "es": "llegada-reyes-magos-2027",
+      "en": "three-kings-arrival-2027",
+      "fr": "arrivee-rois-mages-2027"
+    },
+    "title": {
+      "ca": "Arribada dels 3 Reis d'Orient a Santa Cristina d'Aro",
+      "es": "Llegada de los 3 Reyes Magos a Santa Cristina d'Aro",
+      "en": "Arrival of the Three Kings in Santa Cristina d'Aro",
+      "fr": "Arrivée des Rois Mages à Santa Cristina d'Aro"
+    },
+    "summary": {
+      "ca": "Sortida des de la Plaça del Pedró, aturada a l'Església parroquial i rua fins al campament Reial a la Plaça del Mercat.",
+      "es": "Salida desde la Plaça del Pedró, parada en la iglesia parroquial y cabalgata hasta el campamento real en la Plaça del Mercat.",
+      "en": "Parade starting at Plaça del Pedró, stop at the parish church and procession to the royal camp at Plaça del Mercat.",
+      "fr": "Départ depuis la Plaça del Pedró, halte à l'église paroissiale et défilé jusqu'au campement royal sur la Plaça del Mercat."
+    },
+    "venue": "Plaça del Pedró → Plaça del Mercat",
+    "municipalityArea": "Santa Cristina d'Aro",
+    "priceStatus": "free",
+    "status": "scheduled",
+    "sourceUrl": "https://santacristina.cat/actualitat/agenda-mes/",
+    "lastVerifiedAt": "2026-12-31T17:00:00+01:00",
+    "sourceHash": "reis-2027-v1",
+    "sessions": [
+      {
+        "sessionId": "reis-2027-s1",
+        "startLocal": "2027-01-05T18:30:00+01:00",
+        "endLocal": "2027-01-05T20:30:00+01:00",
+        "crossesMidnight": false
+      }
+    ],
+    "draft": false
+  },
+  {
+    "eventId": "festa-santa-agnes-solius-2027",
+    "slugs": {
+      "ca": "festa-santa-agnes-solius-2027",
+      "es": "fiesta-santa-ines-solius-2027",
+      "en": "santa-agnes-solius-feast-2027",
+      "fr": "fete-sainte-agnes-solius-2027"
+    },
+    "title": {
+      "ca": "Festa de Santa Agnès de Solius",
+      "es": "Fiesta de Santa Inés de Solius",
+      "en": "Feast of Santa Agnès de Solius",
+      "fr": "Fête de Santa Agnès de Solius"
+    },
+    "summary": {
+      "ca": "Ofici solemne a les 11:00 h al Monestir Cistercenc de Santa Maria de Solius.",
+      "es": "Oficio solemne a las 11:00 h en el Monasterio Cisterciense de Santa Maria de Solius.",
+      "en": "Solemn service at 11:00 at the Cistercian Monastery of Santa Maria de Solius.",
+      "fr": "Office solennel à 11 h 00 au monastère cistercien de Santa Maria de Solius."
+    },
+    "venue": "Monestir Cistercenc de Solius",
+    "municipalityArea": "Solius · Santa Cristina d'Aro",
+    "priceStatus": "free",
+    "status": "scheduled",
+    "sourceUrl": "https://santacristina.cat/actualitat/agenda-mes/",
+    "lastVerifiedAt": "2026-12-31T17:00:00+01:00",
+    "sourceHash": "solius-2027-v1",
+    "sessions": [
+      {
+        "sessionId": "solius-2027-s1",
+        "startLocal": "2027-01-21T11:00:00+01:00",
+        "endLocal": "2027-01-21T12:30:00+01:00",
+        "crossesMidnight": false
+      }
+    ],
+    "draft": false
+  },
+  {
+    "eventId": "mag-lari-strafalari-2027",
+    "slugs": {
+      "ca": "mag-lari-strafalari-2027",
+      "es": "mag-lari-strafalari-2027",
+      "en": "mag-lari-strafalari-2027",
+      "fr": "mag-lari-strafalari-2027"
+    },
+    "title": {
+      "ca": "Actuació del Mag Lari — Strafalari",
+      "es": "Actuación del Mag Lari — Strafalari",
+      "en": "Mag Lari Magic Show — Strafalari",
+      "fr": "Spectacle de Mag Lari — Strafalari"
+    },
+    "summary": {
+      "ca": "Espectacle d'il·lusionisme i humor a l'Espai Ridaura. Venda d'entrades anticipada en línia.",
+      "es": "Espectáculo de ilusionismo y humor en el Espai Ridaura. Venta de entradas anticipada en línea.",
+      "en": "Illusionism and comedy show at Espai Ridaura. Advance tickets available online.",
+      "fr": "Spectacle d'illusionnisme et d'humour à l'Espai Ridaura. Billetterie en ligne."
+    },
+    "venue": "Espai Ridaura (C/ Plataneda, 1)",
+    "municipalityArea": "Santa Cristina d'Aro",
+    "priceStatus": "paid",
+    "priceLabel": {
+      "ca": "15 €",
+      "es": "15 €",
+      "en": "€15",
+      "fr": "15 €"
+    },
+    "status": "scheduled",
+    "sourceUrl": "https://santacristina.cat/actualitat/agenda-mes/",
+    "lastVerifiedAt": "2026-12-31T17:00:00+01:00",
+    "sourceHash": "maglari-2027-v1",
+    "sessions": [
+      {
+        "sessionId": "maglari-2027-s1",
+        "startLocal": "2027-01-31T18:00:00+01:00",
+        "endLocal": "2027-01-31T19:30:00+01:00",
+        "crossesMidnight": false
+      }
+    ],
+    "draft": false
+  }
+]
