@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, siteConfig, type Locale } from '../../../config/site';
+import { getMessages, CATEGORY_PATHS, SECTION_SEGMENTS } from '../../../i18n/messages';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({
+    params: { lang, cookiesSegment: SECTION_SEGMENTS.cookies[lang] },
+  }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+const alternates = {
+  ca: CATEGORY_PATHS.ca.cookies,
+  es: CATEGORY_PATHS.es.cookies,
+  en: CATEGORY_PATHS.en.cookies,
+  fr: CATEGORY_PATHS.fr.cookies,
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t.footer.cookies} · ${siteConfig.brandName}`}
+  description={t.cookies.bannerText}
+  alternates={alternates}
+>
+  <section class="section">
+    <div class="wrap" style="max-width:860px;">
+      <h1>{t.footer.cookies}</h1>
+      <p>{t.cookies.bannerText}</p>
+    </div>
+  </section>
+</BaseLayout>

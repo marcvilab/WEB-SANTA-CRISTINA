@@ -1,0 +1,208 @@
+[
+  {
+    "placeId": "cala-canyet-ardenya",
+    "category": "nature",
+    "slugs": {
+      "ca": "cala-canyet-litoral-ardenya",
+      "es": "cala-canyet-litoral-ardenya",
+      "en": "cala-canyet-ardenya-coast",
+      "fr": "cala-canyet-littoral-ardenya"
+    },
+    "title": {
+      "ca": "Cala Canyet, Canyerets i el litoral de l'Ardenya",
+      "es": "Cala Canyet, Canyerets y el litoral de l'Ardenya",
+      "en": "Cala Canyet, Canyerets & the Ardenya coast",
+      "fr": "Cala Canyet, Canyerets et le littoral de l'Ardenya"
+    },
+    "summary": {
+      "ca": "Tram rocós i poc massificat on el massís de l'Ardenya toca el mar, entre penya-segats i pinedes.",
+      "es": "Tramo rocoso y poco masificado donde el macizo de l'Ardenya llega al mar, entre acantilados y pinares.",
+      "en": "Quiet rocky coastline where the Ardenya massif meets the Mediterranean between pine woods and cliffs.",
+      "fr": "Littoral rocheux et préservé où le massif de l'Ardenya rejoint la mer entre falaises et pinèdes."
+    },
+    "body": {
+      "ca": "Tot i ser coneguda pels boscos i les masies de la Vall d'Aro, Santa Cristina d'Aro té un sector litoral propi al peu de l'Ardenya amb cales com Cala Canyet, Platja Vallpresona, Cala de Canyerets i Cala del Senyor Ramon. Convé diferenciar la cala rocosa de Canyet de la veïna platja de Canyerets i de Vallpresona, més salvatge i accessible a peu.",
+      "es": "Aunque es conocida por sus bosques y masías, Santa Cristina d'Aro cuenta con un tramo litoral propio en l'Ardenya con calas como Cala Canyet, Platja Vallpresona, Cala de Canyerets y Cala del Senyor Ramon. Conviene diferenciar la cala rocosa de Canyet de la vecina playa de Canyerets y de Vallpresona.",
+      "en": "Beyond its forests and valleys, Santa Cristina d'Aro reaches the sea along the Ardenya cliffs with coves including Cala Canyet, Platja Vallpresona, Cala de Canyerets and Cala del Senyor Ramon.",
+      "fr": "Au-delà de ses forêts, Santa Cristina d'Aro possède une façade maritime dans l'Ardenya avec les criques de Cala Canyet, Platja Vallpresona, Cala de Canyerets et Cala del Senyor Ramon."
+    },
+    "area": "Litoral de l'Ardenya · Rosamar",
+    "accessFromCenter": {
+      "ca": "Des del nucli de Santa Cristina d'Aro cal anar cap a Sant Feliu de Guíxols (C-65) i prendre la carretera de la costa GI-682 en direcció a Tossa de Mar.",
+      "es": "Desde el núcleo de Santa Cristina d'Aro hay que ir hacia Sant Feliu de Guíxols (C-65) y tomar la carretera costera GI-682 hacia Tossa de Mar.",
+      "en": "From Santa Cristina town centre, head towards Sant Feliu de Guíxols (C-65) and take the coastal GI-682 road towards Tossa de Mar.",
+      "fr": "Depuis le centre de Santa Cristina d'Aro, rejoindre Sant Feliu de Guíxols (C-65) puis suivre la route côtière GI-682 vers Tossa de Mar."
+    },
+    "seasonalWarning": {
+      "ca": "A l'estiu l'aparcament al peu de les cales és molt limitat; comproveu la senyalització i les restriccions d'accés vigents abans d'anar-hi.",
+      "es": "En verano el aparcamiento junto a las calas es muy limitado; comprueba la señalización y restricciones vigentes antes de desplazarte.",
+      "en": "Summer parking near the coves is very limited; check local signage and seasonal access rules before travelling.",
+      "fr": "En été, le stationnement près des criques est très limité ; vérifiez la signalisation et les restrictions en vigueur avant de partir."
+    },
+    "media": {
+      "src": "/media/cala-canyet-punta.webp",
+      "alt": {
+        "ca": "Punta de Canyet al litoral de Santa Cristina d'Aro",
+        "es": "Punta de Canyet en el litoral de Santa Cristina d'Aro",
+        "en": "Punta de Canyet on the Santa Cristina d'Aro coast",
+        "fr": "Punta de Canyet sur le littoral de Santa Cristina d'Aro"
+      },
+      "author": "Enric",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:164_Punta_de_Canyet_(Santa_Cristina_d%27Aro),_glorieta.JPG"
+    },
+    "sourceUrl": "https://visitsantacristina.cat/platges/",
+    "lastVerifiedAt": "2026-12-31T17:00:00+01:00",
+    "draft": false
+  },
+  {
+    "placeId": "cova-den-daina-romanya",
+    "category": "history",
+    "slugs": {
+      "ca": "cova-den-daina-romanya-de-la-selva",
+      "es": "cova-den-daina-romanya-de-la-selva",
+      "en": "cova-den-daina-romanya-de-la-selva",
+      "fr": "cova-den-daina-romanya-de-la-selva"
+    },
+    "title": {
+      "ca": "Dolmen de la Cova d'en Daina i Romanyà de la Selva",
+      "es": "Dolmen de la Cova d'en Daina y Romanyà de la Selva",
+      "en": "Cova d'en Daina Dolmen & Romanyà de la Selva",
+      "fr": "Dolmen de la Cova d'en Daina et Romanyà de la Selva"
+    },
+    "summary": {
+      "ca": "Monument megalític de més de 4.000 anys al bell mig d'una sureda de les Gavarres, a tocar del nucli de Romanyà.",
+      "es": "Monumento megalítico de más de 4.000 años en medio de un alcornocal de las Gavarres, junto al núcleo de Romanyà.",
+      "en": "Over 4,000-year-old megalithic monument set among cork oaks in the Gavarres hills, right beside Romanyà.",
+      "fr": "Monument mégalithique vieux de plus de 4 000 ans au cœur d'une forêt de chênes-lièges des Gavarres, près de Romanyà."
+    },
+    "body": {
+      "ca": "Declarat Bé Cultural d'Interès Nacional, el dolmen de la Cova d'en Daina conserva el passadís i el cròmlec exterior de pedra granítica. A pocs minuts, el nucli de Romanyà de la Selva conserva el record de l'escriptora Mercè Rodoreda, que hi va viure els darrers anys.",
+      "es": "Declarado Bien Cultural de Interés Nacional, el dolmen conserva el pasillo y el crómlech exterior de granito. Muy cerca, Romanyà de la Selva recuerda los últimos años de la escritora Mercè Rodoreda.",
+      "en": "Listed as a Cultural Asset of National Interest, the granite passage grave stands beside the peaceful hamlet of Romanyà de la Selva, where Catalan novelist Mercè Rodoreda spent her final years.",
+      "fr": "Classé Bien Culturel d'Intérêt National, ce dolmen en granit voisine avec le hameau de Romanyà de la Selva, où l'écrivaine Mercè Rodoreda passa ses dernières années."
+    },
+    "area": "Romanyà de la Selva · Les Gavarres",
+    "accessFromCenter": {
+      "ca": "Per la carretera GIV-6612 des de Santa Cristina d'Aro en direcció a Romanyà de la Selva (uns 9 km).",
+      "es": "Por la carretera GIV-6612 desde Santa Cristina d'Aro en dirección a Romanyà de la Selva (unos 9 km).",
+      "en": "Via the GIV-6612 road from Santa Cristina d'Aro towards Romanyà de la Selva (approx. 9 km).",
+      "fr": "Par la route GIV-6612 depuis Santa Cristina d'Aro en direction de Romanyà de la Selva (environ 9 km)."
+    },
+    "media": {
+      "src": "/media/romanya-cova-daina.webp",
+      "alt": {
+        "ca": "Dolmen de la Cova d'en Daina a Romanyà de la Selva",
+        "es": "Dolmen de la Cova d'en Daina en Romanyà de la Selva",
+        "en": "Cova d'en Daina dolmen in Romanyà de la Selva",
+        "fr": "Dolmen de la Cova d'en Daina à Romanyà de la Selva"
+      },
+      "author": "Josep Maria Viñolas Esteva",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Romany%C3%A0_Cova_d%27en_Daina_DSC01828.jpg"
+    },
+    "sourceUrl": "https://visitsantacristina.cat/llocs-interes/",
+    "lastVerifiedAt": "2026-12-31T17:00:00+01:00",
+    "draft": false
+  },
+  {
+    "placeId": "solius-monestir-santa-agnes",
+    "category": "history",
+    "slugs": {
+      "ca": "solius-monestir-i-santa-agnes",
+      "es": "solius-monasterio-y-santa-ines",
+      "en": "solius-monastery-and-santa-agnes",
+      "fr": "solius-monastere-et-santa-agnes"
+    },
+    "title": {
+      "ca": "Solius: el Monestir Cistercenc, els diorames i Santa Agnès",
+      "es": "Solius: el Monasterio Cisterciense, los dioramas y Santa Inés",
+      "en": "Solius: Cistercian Monastery, dioramas & Santa Agnès",
+      "fr": "Solius : le monastère cistercien, les dioramas et Santa Agnès"
+    },
+    "summary": {
+      "ca": "Nucli rural al vessant de l'Ardenya famós pel monestir cistercenc, la col·lecció de diorames i l'església de Santa Agnès.",
+      "es": "Núcleo rural en la vertiente de l'Ardenya conocido por su monasterio cisterciense, los dioramas y la iglesia de Santa Agnès.",
+      "en": "Rural hamlet on the Ardenya slopes known for its Cistercian monastery, handmade dioramas and Santa Agnès church.",
+      "fr": "Hameau rural sur les pentes de l'Ardenya connu pour son monastère cistercien, ses dioramas et l'église Santa Agnès."
+    },
+    "body": {
+      "ca": "El veïnat de Solius s'estén entre pinedes i camps al sud del terme, al peu de la serra de les Cadiretes. El Monestir de Santa Maria de Solius conserva una notable col·lecció de diorames visitable amb reserva prèvia (tel. 972 83 70 84 segons l'agenda municipal). A prop s'alcen l'església parroquial de Santa Agnès i les restes del Castell de Solius.",
+      "es": "El vecindario de Solius se extiende entre pinares y campos al sur del municipio, al pie de la sierra de les Cadiretes. El Monasterio de Santa Maria de Solius conserva una colección de dioramas visitable con reserva previa.",
+      "en": "Solius lies among pine woods and fields at the foot of the Cadiretes hills. The Monastery of Santa Maria de Solius houses a renowned collection of dioramas open by prior booking, near the parish church of Santa Agnès and the ruins of Solius Castle.",
+      "fr": "Le hameau de Solius s'étend au pied du massif des Cadiretes. Le monastère Santa Maria de Solius abrite une collection de dioramas visitable sur réservation, près de l'église Santa Agnès."
+    },
+    "area": "Solius · Massís de l'Ardenya",
+    "accessFromCenter": {
+      "ca": "Per la carretera local que surt de la C-65 en direcció a Solius (a uns 4 km del nucli de Santa Cristina d'Aro).",
+      "es": "Por la carretera local que parte de la C-65 hacia Solius (a unos 4 km del centro de Santa Cristina d'Aro).",
+      "en": "Via the local road branching off the C-65 towards Solius (approx. 4 km from Santa Cristina town centre).",
+      "fr": "Par la route locale qui quitte la C-65 vers Solius (à environ 4 km du centre de Santa Cristina d'Aro)."
+    },
+    "media": {
+      "src": "/media/solius-santa-agnes.webp",
+      "alt": {
+        "ca": "Església de Santa Agnès de Solius a Santa Cristina d'Aro",
+        "es": "Iglesia de Santa Agnès de Solius en Santa Cristina d'Aro",
+        "en": "Church of Santa Agnès de Solius in Santa Cristina d'Aro",
+        "fr": "Église Santa Agnès de Solius à Santa Cristina d'Aro"
+      },
+      "author": "Josep Maria Viñolas Esteva",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Agn%C3%A8s_de_Solius_2.jpg"
+    },
+    "sourceUrl": "https://visitsantacristina.cat/llocs-interes/",
+    "lastVerifiedAt": "2026-12-31T17:00:00+01:00",
+    "draft": false
+  },
+  {
+    "placeId": "bell-lloc-esglesia-preromanica",
+    "category": "history",
+    "slugs": {
+      "ca": "santa-maria-de-bell-lloc-daro",
+      "es": "santa-maria-de-bell-lloc-daro",
+      "en": "santa-maria-de-bell-lloc-daro",
+      "fr": "santa-maria-de-bell-lloc-daro"
+    },
+    "title": {
+      "ca": "Santa Maria de Bell-lloc d'Aro i la vall occidental",
+      "es": "Santa Maria de Bell-lloc d'Aro y el valle occidental",
+      "en": "Santa Maria de Bell-lloc d'Aro & the western valley",
+      "fr": "Santa Maria de Bell-lloc d'Aro et la vallée occidentale"
+    },
+    "summary": {
+      "ca": "Petit temple preromànic enlairat sobre vestigis romans al sector occidental de la Vall d'Aro, prop de les deus de Salenys.",
+      "es": "Pequeño templo prerrománico alzado sobre vestigios romanos en el sector occidental de la Vall d'Aro, cerca de Salenys.",
+      "en": "Small pre-Romanesque church standing over Roman remains in the western Vall d'Aro, near the Salenys springs.",
+      "fr": "Petite église préromane édifiée sur des vestiges romains à l'ouest de la Vall d'Aro, près des sources de Salenys."
+    },
+    "body": {
+      "ca": "Situada en un replà al nord de la vall, l'església de Santa Maria de Bell-lloc conserva una capçalera de planta de ferradura a l'interior i restes arqueològiques d'època romana al seu entorn. El nucli celebra la seva festa major el 15 d'agost.",
+      "es": "Situada en un rellano al norte del valle, la iglesia de Santa Maria de Bell-lloc conserva una cabecera de planta de herradura en el interior y restos arqueológicos romanos en su entorno.",
+      "en": "Set on a quiet terrace on the northern side of the valley, Santa Maria de Bell-lloc preserves a horseshoe-shaped interior apse above Roman archaeological remains.",
+      "fr": "Établie sur une terrasse au nord de la vallée, Santa Maria de Bell-lloc conserve un chevet en fer à cheval à l'intérieur au-dessus de vestiges romains."
+    },
+    "area": "Bell-lloc d'Aro · Vall d'Aro",
+    "accessFromCenter": {
+      "ca": "Per la carretera GIV-6613 sortint de la C-65 cap a Bell-lloc d'Aro (uns 3,5 km a l'oest del nucli).",
+      "es": "Por la carretera GIV-6613 saliendo de la C-65 hacia Bell-lloc d'Aro (unos 3,5 km al oeste del núcleo).",
+      "en": "Via the GIV-6613 road branching off the C-65 towards Bell-lloc d'Aro (approx. 3.5 km west of the centre).",
+      "fr": "Par la route GIV-6613 depuis la C-65 vers Bell-lloc d'Aro (à environ 3,5 km à l'ouest du centre)."
+    },
+    "media": {
+      "src": "/media/bell-lloc-esglesia.webp",
+      "alt": {
+        "ca": "Església de Santa Maria de Bell-lloc d'Aro",
+        "es": "Iglesia de Santa Maria de Bell-lloc d'Aro",
+        "en": "Church of Santa Maria de Bell-lloc d'Aro",
+        "fr": "Église Santa Maria de Bell-lloc d'Aro"
+      },
+      "author": "Josep Maria Viñolas Esteva",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Maria_de_Bell-lloc_d%27Aro_3.jpg"
+    },
+    "sourceUrl": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/santa-cristina-daro",
+    "lastVerifiedAt": "2026-12-31T17:00:00+01:00",
+    "draft": false
+  }
+]

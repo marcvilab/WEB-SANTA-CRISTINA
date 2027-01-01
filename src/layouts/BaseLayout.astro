@@ -1,0 +1,298 @@
+---
+import {
+  SUPPORTED_LOCALES,
+  LOCALE_LABELS,
+  siteConfig,
+  type Locale,
+} from '../config/site';
+import { getMessages, CATEGORY_PATHS } from '../i18n/messages';
+import { resolveMediaUrl } from '../lib/media-url';
+import { buildSearchDocs } from '../lib/data';
+import '../styles/global.css';
+
+export interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  alternates: Record<Locale, string>;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { locale, title, description, alternates, jsonLd } = Astro.props;
+const t = getMessages(locale);
+const paths = CATEGORY_PATHS[locale];
+const searchDocs = buildSearchDocs(locale);
+const hasGa = Boolean(siteConfig.analytics.gaMeasurementId);
+const toAbsoluteUrl = (path: string) =>
+  Astro.site ? new URL(resolveMediaUrl(path), Astro.site).toString() : resolveMediaUrl(path);
+const canonicalHref = toAbsoluteUrl(alternates[locale]);
+---
+
+<!doctype html>
+<html lang={locale} dir="ltr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {siteConfig.robots.noindex && (
+      <meta name="robots" content="noindex, nofollow" />
+    )}
+    <link rel="icon" type="image/svg+xml" href={resolveMediaUrl('/favicon.svg')} />
+    <link rel="canonical" href={canonicalHref} />
+    {SUPPORTED_LOCALES.map((loc) => (
+      <link rel="alternate" hreflang={loc} href={toAbsoluteUrl(alternates[loc])} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={toAbsoluteUrl(alternates.ca)} />
+
+    <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={locale} />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('cristinencs-theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="wrap head-inner">
+        <a class="brand-link" href={resolveMediaUrl(paths.home)} aria-label={siteConfig.brandName}>
+          <img
+            class="brand-logo brand-logo-light"
+            src={resolveMediaUrl('/logo-cristinencs.svg')}
+            alt={siteConfig.brandName}
+            width="160"
+            height="34"
+          />
+          <img
+            class="brand-logo brand-logo-dark"
+            src={resolveMediaUrl('/logo-cristinencs-dark.svg')}
+            alt={siteConfig.brandName}
+            width="160"
+            height="34"
+          />
+        </a>
+
+        <nav class="main-nav" aria-label={t.nav.menu}>
+          <a href={resolveMediaUrl(paths.events)}>{t.nav.events}</a>
+          <a href={resolveMediaUrl(paths.nature)}>{t.nav.nature}</a>
+          <a href={resolveMediaUrl(paths.routes)}>{t.nav.routes}</a>
+          <a href={resolveMediaUrl(paths.history)}>{t.nav.history}</a>
+          <a href={resolveMediaUrl(paths.live)}>{t.nav.live}</a>
+          <a href={resolveMediaUrl(paths.guides)}>{t.nav.guides}</a>
+        </nav>
+
+        <div class="head-tools">
+          <button
+            type="button"
+            class="tool-btn"
+            id="open-search-btn"
+            aria-label={t.nav.search}
+          >
+            <span aria-hidden="true">⌕</span>
+            <span class="search-label-mobile-hide">{t.nav.search}</span>
+            <kbd class="search-kbd">{t.nav.searchShortcut}</kbd>
+          </button>
+
+          <button
+            type="button"
+            class="tool-btn"
+            id="theme-toggle-btn"
+            aria-label={t.nav.themeToggle}
+            title={t.nav.themeToggle}
+          >
+            ◐
+          </button>
+
+          <details class="lang-menu">
+            <summary class="tool-btn" aria-label={t.nav.language}>
+              {locale.toUpperCase()} ▾
+            </summary>
+            <div class="lang-dropdown">
+              {SUPPORTED_LOCALES.map((loc) => (
+                <a
+                  href={resolveMediaUrl(alternates[loc])}
+                  aria-current={loc === locale ? 'true' : undefined}
+                >
+                  {LOCALE_LABELS[loc]}
+                </a>
+              ))}
+            </div>
+          </details>
+
+          <details class="mobile-menu">
+            <summary class="tool-btn" aria-label={t.nav.menu}>
+              {t.nav.menu} ▾
+            </summary>
+            <div class="lang-dropdown">
+              <a href={resolveMediaUrl(paths.events)}>{t.nav.events}</a>
+              <a href={resolveMediaUrl(paths.nature)}>{t.nav.nature}</a>
+              <a href={resolveMediaUrl(paths.routes)}>{t.nav.routes}</a>
+              <a href={resolveMediaUrl(paths.history)}>{t.nav.history}</a>
+              <a href={resolveMediaUrl(paths.live)}>{t.nav.live}</a>
+              <a href={resolveMediaUrl(paths.guides)}>{t.nav.guides}</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <img
+            class="brand-logo brand-logo-light"
+            src={resolveMediaUrl('/logo-cristinencs.svg')}
+            alt={siteConfig.brandName}
+            width="150"
+            height="32"
+          />
+          <img
+            class="brand-logo brand-logo-dark"
+            src={resolveMediaUrl('/logo-cristinencs-dark.svg')}
+            alt={siteConfig.brandName}
+            width="150"
+            height="32"
+          />
+          <p>{t.footer.tagline}</p>
+          <p><strong>{t.footer.disclaimer}</strong></p>
+          <p class="media-credit">{t.footer.photoCredit}</p>
+        </div>
+
+        <div>
+          <ul class="footer-links">
+            <li><a href={resolveMediaUrl(paths.events)}>{t.nav.events}</a></li>
+            <li><a href={resolveMediaUrl(paths.nature)}>{t.nav.nature}</a></li>
+            <li><a href={resolveMediaUrl(paths.routes)}>{t.nav.routes}</a></li>
+            <li><a href={resolveMediaUrl(paths.history)}>{t.nav.history}</a></li>
+            <li><a href={resolveMediaUrl(paths.live)}>{t.nav.live}</a></li>
+            <li><a href={resolveMediaUrl(paths.guides)}>{t.nav.guides}</a></li>
+            <li><a href={resolveMediaUrl(paths.transparency)}>{t.footer.transparency}</a></li>
+            <li><a href={resolveMediaUrl(paths.legalNotice)}>{t.footer.legalNotice}</a></li>
+            <li><a href={resolveMediaUrl(paths.privacy)}>{t.footer.privacy}</a></li>
+            <li><a href={resolveMediaUrl(paths.cookies)}>{t.footer.cookies}</a></li>
+            {hasGa && (
+              <li>
+                <button type="button" class="tool-btn" id="open-cookies-btn">
+                  {t.footer.cookies}
+                </button>
+              </li>
+            )}
+          </ul>
+        </div>
+
+        <div>
+          <ul class="footer-links" aria-label={t.nav.language}>
+            {SUPPORTED_LOCALES.map((loc) => (
+              <li>
+                <a href={resolveMediaUrl(alternates[loc])}>{LOCALE_LABELS[loc]}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="search-dialog" id="search-dialog" aria-label={t.nav.search}>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong>{t.nav.search}</strong>
+        <button type="button" class="tool-btn" id="close-search-btn">{t.search.close}</button>
+      </div>
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder={t.search.placeholder}
+        autocomplete="off"
+      />
+      <div id="search-results" class="search-results">
+        <p class="media-credit">{t.search.empty}</p>
+      </div>
+    </dialog>
+
+    {hasGa && (
+      <aside class="cookie-banner" id="cookie-banner" hidden>
+        <p style="margin:0;font-size:0.9rem;">{t.cookies.bannerText}</p>
+        <div class="cookie-actions">
+          <button type="button" class="btn-ghost" id="cookie-reject-btn">{t.cookies.reject}</button>
+          <button type="button" class="btn-sun" id="cookie-accept-btn">{t.cookies.accept}</button>
+        </div>
+      </aside>
+    )}
+
+    <script define:vars={{ searchDocs, baseUrl: import.meta.env.BASE_URL, emptyMsg: t.search.empty, noResultsMsg: t.search.noResults }}>
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      themeBtn?.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('cristinencs-theme', next); } catch {}
+      });
+
+      const dialog = document.getElementById('search-dialog');
+      const openBtn = document.getElementById('open-search-btn');
+      const closeBtn = document.getElementById('close-search-btn');
+      const input = document.getElementById('search-input');
+      const resultsEl = document.getElementById('search-results');
+
+      function joinBase(path) {
+        const b = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
+        const p = path.startsWith('/') ? path : '/' + path;
+        return b + p;
+      }
+
+      function renderSearch(q) {
+        const query = q.trim().toLowerCase();
+        if (!resultsEl) return;
+        if (!query) {
+          resultsEl.innerHTML = `<p class="media-credit">${emptyMsg}</p>`;
+          return;
+        }
+        const hits = searchDocs.filter((d) =>
+          (d.title + ' ' + d.summary).toLowerCase().includes(query)
+        );
+        if (hits.length === 0) {
+          resultsEl.innerHTML = `<p class="media-credit">${noResultsMsg}</p>`;
+          return;
+        }
+        resultsEl.innerHTML = hits
+          .map(
+            (h) =>
+              `<a class="search-hit" href="${joinBase(h.url)}"><strong>${h.title}</strong><br><small>${h.summary}</small></a>`
+          )
+          .join('');
+      }
+
+      openBtn?.addEventListener('click', () => {
+        dialog?.showModal();
+        input?.focus();
+      });
+      closeBtn?.addEventListener('click', () => dialog?.close());
+      input?.addEventListener('input', (e) => renderSearch(e.target.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          dialog?.showModal();
+          input?.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

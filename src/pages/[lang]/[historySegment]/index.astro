@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, siteConfig, type Locale } from '../../../config/site';
+import { getMessages, CATEGORY_PATHS, SECTION_SEGMENTS } from '../../../i18n/messages';
+import { getPlaces } from '../../../lib/data';
+import { resolveMediaUrl } from '../../../lib/media-url';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({
+    params: { lang, historySegment: SECTION_SEGMENTS.history[lang] },
+  }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+const paths = CATEGORY_PATHS[locale];
+const alternates = {
+  ca: CATEGORY_PATHS.ca.history,
+  es: CATEGORY_PATHS.es.history,
+  en: CATEGORY_PATHS.en.history,
+  fr: CATEGORY_PATHS.fr.history,
+};
+
+const places = getPlaces(false).filter((p) => p.category === 'history');
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t.nav.history} · ${siteConfig.brandName}`}
+  description={t.meta.siteDescription}
+  alternates={alternates}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>{t.nav.history}</h1>
+      <div class="grid-3" style="margin-top:24px;">
+        {places.map((pl) => (
+          <article class="card">
+            <img
+              class="card-img"
+              src={resolveMediaUrl(pl.media.src)}
+              alt={pl.media.alt[locale]}
+              loading="lazy"
+            />
+            <span class="tag">{pl.area}</span>
+            <h2 style="font-size:1.2rem;margin:4px 0;">
+              <a href={resolveMediaUrl(`${paths.history}${pl.slugs[locale]}/`)}>{pl.title[locale]}</a>
+            </h2>
+            <p style="margin:0;color:var(--muted);">{pl.summary[locale]}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

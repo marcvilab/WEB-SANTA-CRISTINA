@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "siteTitle": "cristinencs. — Guia local de Santa Cristina d'Aro",
+    "siteDescription": "Guia independent de Santa Cristina d'Aro: agenda verificada, rutes per les Gavarres i el Carrilet, cales de l'Ardenya i vida de poble."
+  },
+  "nav": {
+    "menu": "Menú",
+    "events": "Agenda",
+    "nature": "Natura i cales",
+    "routes": "Rutes",
+    "history": "Història i nuclis",
+    "live": "Viure al poble",
+    "guides": "Guies",
+    "search": "Cerca",
+    "searchShortcut": "⌘K",
+    "themeToggle": "Canvia el tema clar/fosc",
+    "language": "Idioma"
+  },
+  "hero": {
+    "headline": "Guia local de Santa Cristina d'Aro",
+    "subtitle": "Gavarres, Ardenya, cales i vida de poble. Curat amb rigor i fonts oficials, sense rànquings pagats.",
+    "todayBadge": "Avui",
+    "verifiedNotice": "Propers actes verificats",
+    "lastVerified": "Darrera revisió",
+    "officialAgendaCta": "Consulta l'agenda oficial"
+  },
+  "quickDecide": {
+    "title": "Decideix en un minut",
+    "today": "Avui / Propers actes",
+    "weekend": "Aquest cap de setmana",
+    "kids": "Amb nens",
+    "active": "A peu o en bici",
+    "resident": "Viure al poble"
+  },
+  "dayInTown": {
+    "title": "Un dia a Santa Cristina",
+    "morning": "Matí",
+    "morningText": "Passeig planer o ruta en bicicleta per la Via Verda del Carrilet des de l'antiga estació.",
+    "midday": "Migdia",
+    "middayText": "Bany o passejada entre pins a les cales de l'Ardenya (Canyet, Canyerets o Vallpresona).",
+    "afternoon": "Tarda",
+    "afternoonText": "Patrimoni a Romanyà de la Selva (Cova d'en Daina), Bell-lloc o els diorames de Solius.",
+    "evening": "Capvespre",
+    "eveningText": "Espectacle, música o activitat cultural a l'Espai Ridaura i la biblioteca."
+  },
+  "guides": {
+    "title": "Guies pràctiques",
+    "lead": "Itineraris i informació pràctica verificada per descobrir el municipi sense presses.",
+    "hours48Title": "48 hores a Santa Cristina d'Aro",
+    "hours48Toggle": "Veure l'itinerari",
+    "day1Title": "Dia 1 · Vall d'Aro, Carrilet i centre",
+    "day1Text": "Matí en bici o a peu pel Carrilet, migdia al nucli històric i tarda cultural a l'Espai Ridaura o a Bell-lloc.",
+    "day2Title": "Dia 2 · Les Gavarres, Solius i l'Ardenya",
+    "day2Text": "Matí entre megàlits a Romanyà de la Selva, visita a Solius i baixada per la GI-682 fins a les cales de l'Ardenya."
+  },
+  "explore": {
+    "title": "Explora el municipi",
+    "sampleBadge": "Mostra v1"
+  },
+  "events": {
+    "title": "Agenda",
+    "lead": "Actes contrastats amb la programació municipal. Cada fitxa mostra estat, hora local (Europe/Madrid) i font oficial.",
+    "statusScheduled": "Programat",
+    "statusPostponed": "Ajornat",
+    "statusCancelled": "Cancel·lat",
+    "priceFree": "Gratuït",
+    "priceUnknown": "Preu no especificat",
+    "sourceLabel": "Font oficial",
+    "verifiedAtLabel": "Verificat",
+    "noTodayFallback": "No hi ha cap acte destacat per a avui. Et proposem un pla permanent:"
+  },
+  "routes": {
+    "title": "Rutes i Carrilet",
+    "distance": "Distància",
+    "elevation": "Desnivell",
+    "duration": "Durada",
+    "difficulty": "Dificultat",
+    "easy": "Fàcil",
+    "moderate": "Moderada",
+    "hard": "Exigent",
+    "childrenYes": "Apta per a infants",
+    "childrenNo": "No recomanada per a infants petits",
+    "strollersYes": "Apta per a cotxets",
+    "strollersNo": "No apta per a cotxets"
+  },
+  "places": {
+    "natureTitle": "Natura, Gavarres i cales",
+    "accessLabel": "Com arribar-hi des del nucli",
+    "seasonalLabel": "Avís estacional"
+  },
+  "live": {
+    "marketTitle": "Mercat setmanal",
+    "marketText": "Cada dissabte de 8:00 a 14:00 h a la Plaça del Mercat (segons l'agenda municipal).",
+    "facilitiesTitle": "Equipaments i serveis verificats"
+  },
+  "search": {
+    "placeholder": "Cerca actes, rutes, cales o nuclis…",
+    "empty": "Escriu una paraula clau per cercar a la guia.",
+    "noResults": "Cap resultat trobat.",
+    "close": "Tanca"
+  },
+  "footer": {
+    "tagline": "Guia local independent de Santa Cristina d'Aro. Curada amb suport d'IA i verificació humana. Sense rànquings pagats.",
+    "disclaimer": "No és un web oficial de l'Ajuntament de Santa Cristina d'Aro.",
+    "transparency": "Transparència i metodologia",
+    "legalNotice": "Avís legal",
+    "privacy": "Privacitat",
+    "cookies": "Galetes",
+    "photoCredit": "Totes les fotografies tenen llicència lliure verificada i atribució."
+  },
+  "cookies": {
+    "bannerText": "L'analítica està desactivada per defecte. Només s'activarà si dones el teu consentiment quan hi hagi un identificador confirmat.",
+    "accept": "Accepta",
+    "reject": "Rebutja"
+  }
+}

@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, siteConfig, type Locale } from '../../config/site';
+import { getMessages, CATEGORY_PATHS } from '../../i18n/messages';
+import { getEvents, getRoutes, getPlaces } from '../../lib/data';
+import { buildAgendaDisplayState } from '../../lib/agenda';
+import { resolveMediaUrl } from '../../lib/media-url';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+const paths = CATEGORY_PATHS[locale];
+const alternates = {
+  ca: CATEGORY_PATHS.ca.home,
+  es: CATEGORY_PATHS.es.home,
+  en: CATEGORY_PATHS.en.home,
+  fr: CATEGORY_PATHS.fr.home,
+};
+
+const events = getEvents(false);
+const routes = getRoutes(false);
+const places = getPlaces(false);
+const agendaState = buildAgendaDisplayState(events, new Date());
+const featuredToday = agendaState.todayEvents[0] ?? null;
+const upcomingList = agendaState.upcomingEvents.filter((e) => e.eventId !== featuredToday?.eventId).slice(0, 4);
+const sampleRoute = routes[0];
+const sampleCove = places.find((p) => p.placeId === 'cala-canyet-ardenya') ?? places[0];
+const sampleDolmen = places.find((p) => p.placeId === 'cova-den-daina-romanya') ?? places[1];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.brandName,
+  inLanguage: locale,
+  about: {
+    '@type': 'City',
+    name: siteConfig.municipality,
+  },
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.meta.siteTitle}
+  description={t.meta.siteDescription}
+  alternates={alternates}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <h1>{t.hero.headline}</h1>
+        </div>
+        <div>
+          <p class="hero-sub">{t.hero.subtitle}</p>
+        </div>
+      </div>
+
+      <div class="hero-media-wrap">
+        <img
+          src={resolveMediaUrl('/media/santa-cristina-esglesia.webp')}
+          alt="Santa Cristina d'Aro"
+          width="1280"
+          height="947"
+          loading="eager"
+        />
+
+        {featuredToday ? (
+          <div class="today-banner">
+            <span class="badge">{t.hero.todayBadge}</span>
+            <h2>
+              <a href={resolveMediaUrl(`${paths.events}${featuredToday.slugs[locale]}/`)}>
+                {featuredToday.title[locale]}
+              </a>
+            </h2>
+            <p>{featuredToday.venue}</p>
+          </div>
+        ) : (
+          <div class="today-banner">
+            <span class="badge">{t.hero.verifiedNotice}</span>
+            <h2>
+              <a href={resolveMediaUrl(`${paths.routes}${sampleRoute.slugs[locale]}/`)}>
+                {sampleRoute.title[locale]}
+              </a>
+            </h2>
+            <p>{t.events.noTodayFallback} {sampleRoute.distanceKm} km · {sampleRoute.durationMinutes} min</p>
+          </div>
+        )}
+      </div>
+      <p class="media-credit">
+        Foto: Josep Maria Viñolas Esteva · CC BY-SA 4.0 (Wikimedia Commons)
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">{t.quickDecide.title}</h2>
+      <div class="pill-row">
+        <a class="pill-link" href={resolveMediaUrl(paths.events)}>{t.quickDecide.today}</a>
+        <a class="pill-link" href={resolveMediaUrl(paths.events)}>{t.quickDecide.weekend}</a>
+        <a class="pill-link" href={resolveMediaUrl(`${paths.routes}${sampleRoute.slugs[locale]}/`)}>{t.quickDecide.kids}</a>
+        <a class="pill-link" href={resolveMediaUrl(paths.routes)}>{t.quickDecide.active}</a>
+        <a class="pill-link" href={resolveMediaUrl(paths.live)}>{t.quickDecide.resident}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+        <h2 class="section-title">{t.events.title}</h2>
+        <a href={resolveMediaUrl(paths.events)}>{t.hero.officialAgendaCta} →</a>
+      </div>
+      {!agendaState.isFresh && agendaState.latestVerifiedAt && (
+        <p class="tag tag-warn">
+          {t.hero.lastVerified}: {agendaState.latestVerifiedAt.slice(0, 10)} ·{' '}
+          <a href={siteConfig.officialSources.agenda} target="_blank" rel="noopener noreferrer">
+            santacristina.cat
+          </a>
+        </p>
+      )}
+      <div class="grid-3" style="margin-top:16px;">
+        {upcomingList.map((ev) => (
+          <article class="card">
+            <span class="tag">{ev.sessions[0].startLocal.slice(0, 10)}</span>
+            <h3 style="margin:4px 0;">
+              <a href={resolveMediaUrl(`${paths.events}${ev.slugs[locale]}/`)}>{ev.title[locale]}</a>
+            </h3>
+            <p style="margin:0;color:var(--muted);">{ev.summary[locale]}</p>
+            <small>{ev.venue}</small>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">{t.explore.title}</h2>
+      <div class="grid-3">
+        <article class="card">
+          <img
+            class="card-img"
+            src={resolveMediaUrl(sampleRoute.media.src)}
+            alt={sampleRoute.media.alt[locale]}
+            loading="lazy"
+          />
+          <span class="tag">{t.nav.routes}</span>
+          <h3 style="margin:4px 0;">
+            <a href={resolveMediaUrl(`${paths.routes}${sampleRoute.slugs[locale]}/`)}>
+              {sampleRoute.title[locale]}
+            </a>
+          </h3>
+          <p style="margin:0;color:var(--muted);">{sampleRoute.summary[locale]}</p>
+        </article>
+
+        <article class="card">
+          <img
+            class="card-img"
+            src={resolveMediaUrl(sampleCove.media.src)}
+            alt={sampleCove.media.alt[locale]}
+            loading="lazy"
+          />
+          <span class="tag">{t.nav.nature}</span>
+          <h3 style="margin:4px 0;">
+            <a href={resolveMediaUrl(`${paths.nature}${sampleCove.slugs[locale]}/`)}>
+              {sampleCove.title[locale]}
+            </a>
+          </h3>
+          <p style="margin:0;color:var(--muted);">{sampleCove.summary[locale]}</p>
+        </article>
+
+        <article class="card">
+          <img
+            class="card-img"
+            src={resolveMediaUrl(sampleDolmen.media.src)}
+            alt={sampleDolmen.media.alt[locale]}
+            loading="lazy"
+          />
+          <span class="tag">{t.nav.history}</span>
+          <h3 style="margin:4px 0;">
+            <a href={resolveMediaUrl(`${paths.history}${sampleDolmen.slugs[locale]}/`)}>
+              {sampleDolmen.title[locale]}
+            </a>
+          </h3>
+          <p style="margin:0;color:var(--muted);">{sampleDolmen.summary[locale]}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">{t.dayInTown.title}</h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag">{t.dayInTown.morning}</span>
+          <p style="margin:0;">{t.dayInTown.morningText}</p>
+        </article>
+        <article class="card">
+          <span class="tag">{t.dayInTown.midday}</span>
+          <p style="margin:0;">{t.dayInTown.middayText}</p>
+        </article>
+        <article class="card">
+          <span class="tag">{t.dayInTown.afternoon}</span>
+          <p style="margin:0;">{t.dayInTown.afternoonText}</p>
+        </article>
+        <article class="card">
+          <span class="tag">{t.dayInTown.evening}</span>
+          <p style="margin:0;">{t.dayInTown.eveningText}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">{t.guides.hours48Title}</h2>
+      <details style="border:1px solid var(--line-strong);border-radius:12px;padding:18px;background:var(--bg-subtle);">
+        <summary class="tool-btn" style="background:var(--sun);color:#162a23;border-color:#162a23;">
+          {t.guides.hours48Toggle} ▾
+        </summary>
+        <div class="grid-2" style="margin-top:18px;">
+          <div>
+            <h3>{t.guides.day1Title}</h3>
+            <p>{t.guides.day1Text}</p>
+          </div>
+          <div>
+            <h3>{t.guides.day2Title}</h3>
+            <p>{t.guides.day2Text}</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+</BaseLayout>

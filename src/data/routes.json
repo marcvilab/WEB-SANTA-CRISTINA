@@ -1,0 +1,112 @@
+[
+  {
+    "routeId": "carrilet-santa-cristina-sant-feliu",
+    "slugs": {
+      "ca": "via-verda-carrilet-santa-cristina-sant-feliu",
+      "es": "via-verde-carrilet-santa-cristina-sant-feliu",
+      "en": "carrilet-greenway-santa-cristina-sant-feliu",
+      "fr": "voie-verte-carrilet-santa-cristina-sant-feliu"
+    },
+    "title": {
+      "ca": "Via Verda del Carrilet: de Santa Cristina d'Aro a Sant Feliu",
+      "es": "Vía Verde del Carrilet: de Santa Cristina d'Aro a Sant Feliu",
+      "en": "Carrilet Greenway: Santa Cristina d'Aro to Sant Feliu",
+      "fr": "Voie Verte du Carrilet : de Santa Cristina d'Aro à Sant Feliu"
+    },
+    "summary": {
+      "ca": "Tram planer de ~7 km seguint l'antic traçat del tren de la Vall d'Aro per Castell d'Aro i Platja d'Aro fins al mar.",
+      "es": "Tramo llano de ~7 km siguiendo el antiguo trazado del tren de la Vall d'Aro por Castell d'Aro y Platja d'Aro hasta el mar.",
+      "en": "Flat ~7 km section following the historic Vall d'Aro railway through Castell d'Aro and Platja d'Aro to the coast.",
+      "fr": "Tronçon plat d'environ 7 km suivant l'ancien tracé du train de la Vall d'Aro jusqu'à la mer."
+    },
+    "body": {
+      "ca": "Sortint des de l'antiga estació de Santa Cristina d'Aro, la Via Verda del Carrilet II enllaça la vall del Ridaura amb el litoral. El ferm compactat de sauló i la pràctica absència de desnivell fan que sigui un recorregut adequat tant per a caminades com per a bicicleta familiar.",
+      "es": "Saliendo desde la antigua estación de Santa Cristina d'Aro, la Vía Verde del Carrilet II enlaza el valle del Ridaura con el litoral. El firme compacto y la práctica ausencia de desnivel la hacen adecuada para caminar o pedalear en familia.",
+      "en": "Starting from the former railway station of Santa Cristina d'Aro, the Carrilet II Greenway links the Ridaura valley to the coast on a smooth, virtually flat compacted path.",
+      "fr": "Au départ de l'ancienne gare de Santa Cristina d'Aro, la Voie Verte du Carrilet II relie la vallée du Ridaura au littoral sur un revêtement régulier et presque sans dénivelé."
+    },
+    "distanceKm": 7,
+    "elevationGainM": 25,
+    "durationMinutes": 35,
+    "difficulty": "easy",
+    "suitableForChildren": true,
+    "suitableForStrollers": true,
+    "startPoint": "Antiga estació de Santa Cristina d'Aro (C/ de l'Estació)",
+    "accessNote": {
+      "ca": "Accés directe a peu o en bicicleta des del nucli urbà de Santa Cristina d'Aro.",
+      "es": "Acceso directo a pie o en bicicleta desde el núcleo urbano de Santa Cristina d'Aro.",
+      "en": "Direct access on foot or by bike from Santa Cristina d'Aro town centre.",
+      "fr": "Accès direct à pied ou à vélo depuis le centre de Santa Cristina d'Aro."
+    },
+    "media": {
+      "src": "/media/santa-cristina-esglesia.webp",
+      "alt": {
+        "ca": "Vista de Santa Cristina d'Aro al peu de les Gavarres",
+        "es": "Vista de Santa Cristina d'Aro al pie de las Gavarres",
+        "en": "View of Santa Cristina d'Aro at the foot of the Gavarres",
+        "fr": "Vue de Santa Cristina d'Aro au pied des Gavarres"
+      },
+      "author": "Josep Maria Viñolas Esteva",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Santa_Cristina_d%27Aro_5.jpg"
+    },
+    "sourceUrl": "https://ca.wikipedia.org/wiki/Ruta_del_Carrilet_II",
+    "lastVerifiedAt": "2026-12-31T17:00:00+01:00",
+    "draft": false
+  },
+  {
+    "routeId": "carrilet-santa-cristina-llagostera",
+    "slugs": {
+      "ca": "via-verda-carrilet-santa-cristina-llagostera",
+      "es": "via-verde-carrilet-santa-cristina-llagostera",
+      "en": "carrilet-greenway-santa-cristina-llagostera",
+      "fr": "voie-verte-carrilet-santa-cristina-llagostera"
+    },
+    "title": {
+      "ca": "Via Verda del Carrilet cap a Bell-lloc i Llagostera",
+      "es": "Vía Verde del Carrilet hacia Bell-lloc y Llagostera",
+      "en": "Carrilet Greenway towards Bell-lloc & Llagostera",
+      "fr": "Voie Verte du Carrilet vers Bell-lloc et Llagostera"
+    },
+    "summary": {
+      "ca": "Tram interior entre boscos d'alzines seguint el curs del Ridaura des de Santa Cristina cap a Bell-lloc i Llagostera.",
+      "es": "Tramo interior entre encinares siguiendo el curso del Ridaura desde Santa Cristina hacia Bell-lloc y Llagostera.",
+      "en": "Inland greenway stretch through holm oak woods following the Ridaura river from Santa Cristina towards Bell-lloc and Llagostera.",
+      "fr": "Tronçon intérieur à travers les chênaies longeant le Ridaura depuis Santa Cristina vers Bell-lloc et Llagostera."
+    },
+    "body": {
+      "ca": "En direcció oest des de l'antiga estació de Santa Cristina d'Aro, la Ruta del Carrilet II remunta suaument la vall del Ridaura passant prop de Bell-lloc d'Aro i travessant boscos d'alzines fins a Llagostera. És un tram tranquil amb ombra i pendent progressiu.",
+      "es": "En dirección oeste desde la antigua estación de Santa Cristina d'Aro, la Ruta del Carrilet II remonta suavemente el valle del Ridaura pasando cerca de Bell-lloc d'Aro y atravesando encinares hasta Llagostera.",
+      "en": "Heading west from Santa Cristina's former station, the Carrilet II Greenway climbs gently along the Ridaura valley past Bell-lloc d'Aro and through shaded holm oak forests towards Llagostera.",
+      "fr": "Vers l'ouest depuis l'ancienne gare de Santa Cristina d'Aro, la Voie Verte remonte doucement la vallée du Ridaura près de Bell-lloc d'Aro jusqu'à Llagostera."
+    },
+    "distanceKm": 11,
+    "elevationGainM": 85,
+    "durationMinutes": 55,
+    "difficulty": "easy",
+    "suitableForChildren": true,
+    "suitableForStrollers": true,
+    "startPoint": "Antiga estació de Santa Cristina d'Aro (direcció Girona)",
+    "accessNote": {
+      "ca": "Sortida cap a l'oest des del nucli de Santa Cristina d'Aro seguint la senyalització de Vies Verdes de Girona.",
+      "es": "Salida hacia el oeste desde el núcleo de Santa Cristina d'Aro siguiendo la señalización de Vies Verdes de Girona.",
+      "en": "Head west from Santa Cristina town centre following the Vies Verdes de Girona signposts.",
+      "fr": "Départ vers l'ouest depuis le centre en suivant le balisage Vies Verdes de Girona."
+    },
+    "media": {
+      "src": "/media/bell-lloc-esglesia.webp",
+      "alt": {
+        "ca": "Entorn de Bell-lloc d'Aro a la vall occidental de Santa Cristina",
+        "es": "Entorno de Bell-lloc d'Aro en el valle occidental de Santa Cristina",
+        "en": "Surroundings of Bell-lloc d'Aro in the western valley",
+        "fr": "Environs de Bell-lloc d'Aro dans la vallée occidentale"
+      },
+      "author": "Josep Maria Viñolas Esteva",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Maria_de_Bell-lloc_d%27Aro_3.jpg"
+    },
+    "sourceUrl": "https://ca.wikipedia.org/wiki/Ruta_del_Carrilet_II",
+    "lastVerifiedAt": "2026-12-31T17:00:00+01:00",
+    "draft": false
+  }
+]

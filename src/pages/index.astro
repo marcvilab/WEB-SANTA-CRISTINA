@@ -1,0 +1,16 @@
+---
+import { resolveMediaUrl } from '../lib/media-url';
+const target = resolveMediaUrl('/ca/');
+---
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>cristinencs.</title>
+  </head>
+  <body>
+    <p><a href={target}>cristinencs. (Català)</a></p>
+  </body>
+</html>

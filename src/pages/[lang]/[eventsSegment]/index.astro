@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, siteConfig, type Locale } from '../../../config/site';
+import { getMessages, CATEGORY_PATHS, SECTION_SEGMENTS } from '../../../i18n/messages';
+import { getEvents } from '../../../lib/data';
+import { buildAgendaDisplayState } from '../../../lib/agenda';
+import { resolveMediaUrl } from '../../../lib/media-url';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({
+    params: { lang, eventsSegment: SECTION_SEGMENTS.events[lang] },
+  }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+const paths = CATEGORY_PATHS[locale];
+const alternates = {
+  ca: CATEGORY_PATHS.ca.events,
+  es: CATEGORY_PATHS.es.events,
+  en: CATEGORY_PATHS.en.events,
+  fr: CATEGORY_PATHS.fr.events,
+};
+
+const allEvents = getEvents(false);
+const state = buildAgendaDisplayState(allEvents, new Date());
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t.events.title} · ${siteConfig.brandName}`}
+  description={t.events.lead}
+  alternates={alternates}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>{t.events.title}</h1>
+      <p class="hero-sub">{t.events.lead}</p>
+      <p class="media-credit">
+        {t.events.sourceLabel}:{' '}
+        <a href={siteConfig.officialSources.agenda} target="_blank" rel="noopener noreferrer">
+          santacristina.cat/actualitat/agenda-mes/
+        </a>
+      </p>
+
+      <div class="grid-3" style="margin-top:24px;">
+        {state.upcomingEvents.map((ev) => (
+          <article class="card">
+            <span class="tag">{ev.sessions[0].startLocal.slice(0, 16).replace('T', ' ')}</span>
+            <h2 style="font-size:1.2rem;margin:4px 0;">
+              <a href={resolveMediaUrl(`${paths.events}${ev.slugs[locale]}/`)}>{ev.title[locale]}</a>
+            </h2>
+            <p style="margin:0;color:var(--muted);">{ev.summary[locale]}</p>
+            <small>{ev.venue}</small>
+            <small>
+              {ev.priceStatus === 'free'
+                ? t.events.priceFree
+                : ev.priceStatus === 'paid' && ev.priceLabel
+                  ? ev.priceLabel[locale]
+                  : t.events.priceUnknown}
+            </small>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

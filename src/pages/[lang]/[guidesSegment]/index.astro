@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, siteConfig, type Locale } from '../../../config/site';
+import { getMessages, CATEGORY_PATHS, SECTION_SEGMENTS } from '../../../i18n/messages';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({
+    params: { lang, guidesSegment: SECTION_SEGMENTS.guides[lang] },
+  }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+const alternates = {
+  ca: CATEGORY_PATHS.ca.guides,
+  es: CATEGORY_PATHS.es.guides,
+  en: CATEGORY_PATHS.en.guides,
+  fr: CATEGORY_PATHS.fr.guides,
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t.guides.title} · ${siteConfig.brandName}`}
+  description={t.guides.lead}
+  alternates={alternates}
+>
+  <section class="section">
+    <div class="wrap" style="max-width:860px;">
+      <h1>{t.guides.title}</h1>
+      <p class="hero-sub">{t.guides.lead}</p>
+
+      <article class="card" style="margin-top:24px;">
+        <h2>{t.guides.hours48Title}</h2>
+        <div class="grid-2">
+          <div>
+            <h3>{t.guides.day1Title}</h3>
+            <p>{t.guides.day1Text}</p>
+          </div>
+          <div>
+            <h3>{t.guides.day2Title}</h3>
+            <p>{t.guides.day2Text}</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

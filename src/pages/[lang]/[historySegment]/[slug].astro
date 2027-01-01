@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, siteConfig, type Locale } from '../../../config/site';
+import { getMessages, CATEGORY_PATHS, SECTION_SEGMENTS } from '../../../i18n/messages';
+import { getPlaces } from '../../../lib/data';
+import { resolveMediaUrl } from '../../../lib/media-url';
+import type { PlaceItem } from '../../../lib/schemas';
+
+export function getStaticPaths() {
+  const places = getPlaces(false).filter((p) => p.category === 'history');
+  const paths: Array<{ params: { lang: Locale; historySegment: string; slug: string }; props: { place: PlaceItem } }> = [];
+  for (const place of places) {
+    for (const lang of SUPPORTED_LOCALES) {
+      paths.push({
+        params: { lang, historySegment: SECTION_SEGMENTS.history[lang], slug: place.slugs[lang] },
+        props: { place },
+      });
+    }
+  }
+  return paths;
+}
+
+const locale = Astro.params.lang as Locale;
+const { place } = Astro.props as { place: PlaceItem };
+const t = getMessages(locale);
+
+const alternates = {
+  ca: `${CATEGORY_PATHS.ca.history}${place.slugs.ca}/`,
+  es: `${CATEGORY_PATHS.es.history}${place.slugs.es}/`,
+  en: `${CATEGORY_PATHS.en.history}${place.slugs.en}/`,
+  fr: `${CATEGORY_PATHS.fr.history}${place.slugs.fr}/`,
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${place.title[locale]} · ${siteConfig.brandName}`}
+  description={place.summary[locale]}
+  alternates={alternates}
+>
+  <article class="section">
+    <div class="wrap" style="max-width:860px;">
+      <span class="tag">{place.area}</span>
+      <h1 style="margin:12px 0;">{place.title[locale]}</h1>
+      <p class="hero-sub">{place.summary[locale]}</p>
+
+      <div style="margin:20px 0;">
+        <img
+          src={resolveMediaUrl(place.media.src)}
+          alt={place.media.alt[locale]}
+          style="width:100%;max-height:420px;object-fit:cover;border-radius:12px;border:1px solid var(--line);"
+        />
+        <p class="media-credit">
+          Foto: {place.media.author} · {place.media.license} (
+          <a href={place.media.sourceUrl} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>)
+        </p>
+      </div>
+
+      <p>{place.body[locale]}</p>
+      <p><strong>{t.places.accessLabel}:</strong> {place.accessFromCenter[locale]}</p>
+      <p>
+        <strong>{t.events.sourceLabel}:</strong>{' '}
+        <a href={place.sourceUrl} target="_blank" rel="noopener noreferrer">{place.sourceUrl}</a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SUPPORTED_LOCALES, siteConfig, isConfirmed, type Locale } from '../../../config/site';
+import { getMessages, CATEGORY_PATHS, SECTION_SEGMENTS } from '../../../i18n/messages';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((lang) => ({
+    params: { lang, legalNoticeSegment: SECTION_SEGMENTS.legalNotice[lang] },
+  }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getMessages(locale);
+const alternates = {
+  ca: CATEGORY_PATHS.ca.legalNotice,
+  es: CATEGORY_PATHS.es.legalNotice,
+  en: CATEGORY_PATHS.en.legalNotice,
+  fr: CATEGORY_PATHS.fr.legalNotice,
+};
+const hasOwner = isConfirmed(siteConfig.legal.ownerName);
+const hasEmail = isConfirmed(siteConfig.legal.contactEmail);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t.footer.legalNotice} · ${siteConfig.brandName}`}
+  description={t.footer.tagline}
+  alternates={alternates}
+>
+  <section class="section">
+    <div class="wrap" style="max-width:860px;">
+      <h1>{t.footer.legalNotice}</h1>
+      <p><strong>{t.footer.disclaimer}</strong></p>
+      <p>{t.footer.tagline}</p>
+      {hasOwner && <p>Titular: {siteConfig.legal.ownerName}</p>}
+      {hasEmail && <p>Contacte: {siteConfig.legal.contactEmail}</p>}
+    </div>
+  </section>
+</BaseLayout>
