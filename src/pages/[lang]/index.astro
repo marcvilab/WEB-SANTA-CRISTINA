@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExploreTiles from '../../components/ExploreTiles.astro';
 import { SUPPORTED_LOCALES, siteConfig, type Locale } from '../../config/site';
 import { getMessages, CATEGORY_PATHS } from '../../i18n/messages';
 import { getEvents, getRoutes, getPlaces } from '../../lib/data';
@@ -30,15 +31,59 @@ const sampleRoute = routes[0];
 const sampleCove = places.find((p) => p.placeId === 'cala-canyet-ardenya') ?? places[0];
 const sampleDolmen = places.find((p) => p.placeId === 'cova-den-daina-romanya') ?? places[1];
 
+const dayMoments = [
+  {
+    id: 'morning',
+    label: t.dayInTown.morning,
+    text: t.dayInTown.morningText,
+    img: '/media/bell-lloc-esglesia.webp',
+    credit: 'Josep Maria Viñolas Esteva · CC BY-SA 4.0',
+    href: `${paths.routes}${sampleRoute.slugs[locale]}/`,
+  },
+  {
+    id: 'midday',
+    label: t.dayInTown.midday,
+    text: t.dayInTown.middayText,
+    img: '/media/cala-canyet-punta.webp',
+    credit: 'Enric · CC BY-SA 3.0',
+    href: `${paths.nature}${sampleCove.slugs[locale]}/`,
+  },
+  {
+    id: 'afternoon',
+    label: t.dayInTown.afternoon,
+    text: t.dayInTown.afternoonText,
+    img: '/media/romanya-cova-daina.webp',
+    credit: 'Josep Maria Viñolas Esteva · CC BY-SA 4.0',
+    href: `${paths.history}${sampleDolmen.slugs[locale]}/`,
+  },
+  {
+    id: 'evening',
+    label: t.dayInTown.evening,
+    text: t.dayInTown.eveningText,
+    img: '/media/solius-santa-agnes.webp',
+    credit: 'Josep Maria Viñolas Esteva · CC BY-SA 4.0',
+    href: paths.events,
+  },
+];
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: siteConfig.brandName,
-  inLanguage: locale,
-  about: {
-    '@type': 'City',
-    name: siteConfig.municipality,
-  },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: siteConfig.brandName,
+      inLanguage: locale,
+    },
+    {
+      '@type': ['City', 'TouristDestination'],
+      name: siteConfig.municipality,
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: siteConfig.coordinates.lat,
+        longitude: siteConfig.coordinates.lng,
+      },
+    },
+  ],
 };
 ---
 
@@ -112,6 +157,46 @@ const jsonLd = {
 
   <section class="section">
     <div class="wrap">
+      <h2 class="section-title">{t.dayInTown.title}</h2>
+      <div class="day-tabs" role="tablist" aria-label={t.dayInTown.title}>
+        {dayMoments.map((m, idx) => (
+          <button
+            type="button"
+            class="day-tab"
+            role="tab"
+            id={`tab-${m.id}`}
+            aria-controls={`panel-${m.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-day-tab={m.id}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+
+      {dayMoments.map((m, idx) => (
+        <div
+          class="day-panel"
+          role="tabpanel"
+          id={`panel-${m.id}`}
+          aria-labelledby={`tab-${m.id}`}
+          hidden={idx !== 0}
+          data-day-panel={m.id}
+        >
+          <img src={resolveMediaUrl(m.img)} alt={m.label} loading="lazy" />
+          <div>
+            <span class="tag">{m.label}</span>
+            <p style="font-size:1.1rem;margin:12px 0;">{m.text}</p>
+            <a class="pill-link" href={resolveMediaUrl(m.href)}>{m.label} →</a>
+            <p class="media-credit" style="margin-top:12px;">Foto: {m.credit}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
         <h2 class="section-title">{t.events.title}</h2>
         <a href={resolveMediaUrl(paths.events)}>{t.hero.officialAgendaCta} →</a>
@@ -142,79 +227,7 @@ const jsonLd = {
   <section class="section">
     <div class="wrap">
       <h2 class="section-title">{t.explore.title}</h2>
-      <div class="grid-3">
-        <article class="card">
-          <img
-            class="card-img"
-            src={resolveMediaUrl(sampleRoute.media.src)}
-            alt={sampleRoute.media.alt[locale]}
-            loading="lazy"
-          />
-          <span class="tag">{t.nav.routes}</span>
-          <h3 style="margin:4px 0;">
-            <a href={resolveMediaUrl(`${paths.routes}${sampleRoute.slugs[locale]}/`)}>
-              {sampleRoute.title[locale]}
-            </a>
-          </h3>
-          <p style="margin:0;color:var(--muted);">{sampleRoute.summary[locale]}</p>
-        </article>
-
-        <article class="card">
-          <img
-            class="card-img"
-            src={resolveMediaUrl(sampleCove.media.src)}
-            alt={sampleCove.media.alt[locale]}
-            loading="lazy"
-          />
-          <span class="tag">{t.nav.nature}</span>
-          <h3 style="margin:4px 0;">
-            <a href={resolveMediaUrl(`${paths.nature}${sampleCove.slugs[locale]}/`)}>
-              {sampleCove.title[locale]}
-            </a>
-          </h3>
-          <p style="margin:0;color:var(--muted);">{sampleCove.summary[locale]}</p>
-        </article>
-
-        <article class="card">
-          <img
-            class="card-img"
-            src={resolveMediaUrl(sampleDolmen.media.src)}
-            alt={sampleDolmen.media.alt[locale]}
-            loading="lazy"
-          />
-          <span class="tag">{t.nav.history}</span>
-          <h3 style="margin:4px 0;">
-            <a href={resolveMediaUrl(`${paths.history}${sampleDolmen.slugs[locale]}/`)}>
-              {sampleDolmen.title[locale]}
-            </a>
-          </h3>
-          <p style="margin:0;color:var(--muted);">{sampleDolmen.summary[locale]}</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2 class="section-title">{t.dayInTown.title}</h2>
-      <div class="grid-2">
-        <article class="card">
-          <span class="tag">{t.dayInTown.morning}</span>
-          <p style="margin:0;">{t.dayInTown.morningText}</p>
-        </article>
-        <article class="card">
-          <span class="tag">{t.dayInTown.midday}</span>
-          <p style="margin:0;">{t.dayInTown.middayText}</p>
-        </article>
-        <article class="card">
-          <span class="tag">{t.dayInTown.afternoon}</span>
-          <p style="margin:0;">{t.dayInTown.afternoonText}</p>
-        </article>
-        <article class="card">
-          <span class="tag">{t.dayInTown.evening}</span>
-          <p style="margin:0;">{t.dayInTown.eveningText}</p>
-        </article>
-      </div>
+      <ExploreTiles locale={locale} />
     </div>
   </section>
 
@@ -238,4 +251,20 @@ const jsonLd = {
       </details>
     </div>
   </section>
+
+  <script is:inline>
+    (() => {
+      const tabs = document.querySelectorAll('[data-day-tab]');
+      const panels = document.querySelectorAll('[data-day-panel]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const id = tab.getAttribute('data-day-tab');
+          tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+          panels.forEach((p) => {
+            p.hidden = p.getAttribute('data-day-panel') !== id;
+          });
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

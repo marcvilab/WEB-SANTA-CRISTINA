@@ -44,6 +44,7 @@ const canonicalHref = toAbsoluteUrl(alternates[locale]);
       <link rel="alternate" hreflang={loc} href={toAbsoluteUrl(alternates[loc])} />
     ))}
     <link rel="alternate" hreflang="x-default" href={toAbsoluteUrl(alternates.ca)} />
+    <link rel="alternate" type="application/rss+xml" title={`${siteConfig.brandName} RSS (${locale})`} href={resolveMediaUrl(`/${locale}/rss.xml`)} />
 
     <meta property="og:site_name" content={siteConfig.brandName} />
     <meta property="og:type" content="website" />
@@ -154,6 +155,12 @@ const canonicalHref = toAbsoluteUrl(alternates[locale]);
       <slot />
     </main>
 
+    <div class="footer-wave-wrap" aria-hidden="true">
+      <svg class="footer-wave" viewBox="0 0 1440 36" preserveAspectRatio="none">
+        <path d="M0 18 Q 180 0, 360 18 T 720 18 T 1080 18 T 1440 18 L 1440 36 L 0 36 Z" fill="var(--footer-bg)" />
+      </svg>
+    </div>
+
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div>
@@ -188,6 +195,7 @@ const canonicalHref = toAbsoluteUrl(alternates[locale]);
             <li><a href={resolveMediaUrl(paths.legalNotice)}>{t.footer.legalNotice}</a></li>
             <li><a href={resolveMediaUrl(paths.privacy)}>{t.footer.privacy}</a></li>
             <li><a href={resolveMediaUrl(paths.cookies)}>{t.footer.cookies}</a></li>
+            <li><a href={resolveMediaUrl(`/${locale}/rss.xml`)}>RSS</a></li>
             {hasGa && (
               <li>
                 <button type="button" class="tool-btn" id="open-cookies-btn">
@@ -206,6 +214,11 @@ const canonicalHref = toAbsoluteUrl(alternates[locale]);
               </li>
             ))}
           </ul>
+          <svg viewBox="0 0 220 72" width="180" height="58" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:20px;opacity:0.75;" aria-hidden="true">
+            <path d="M10 62h200" />
+            <path d="M20 62c18-24 44-34 72-24 22-18 54-16 80 6 12 10 22 14 38 18" />
+            <path d="M96 62v-18h28v18M92 44h36" />
+          </svg>
         </div>
       </div>
     </footer>
