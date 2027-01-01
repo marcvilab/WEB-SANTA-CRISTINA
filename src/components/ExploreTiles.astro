@@ -1,0 +1,74 @@
+---
+import type { Locale } from '../config/site';
+import { getMessages, CATEGORY_PATHS } from '../i18n/messages';
+import { resolveMediaUrl } from '../lib/media-url';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+const paths = CATEGORY_PATHS[locale];
+
+const tiles = [
+  { key: 'events', label: t.nav.events, href: paths.events, bg: '#f2b705', fg: '#162a23' },
+  { key: 'nature', label: t.nav.nature, href: paths.nature, bg: '#0c4123', fg: '#f4f2ea' },
+  { key: 'routes', label: t.nav.routes, href: paths.routes, bg: '#165b4a', fg: '#f4f2ea' },
+  { key: 'history', label: t.nav.history, href: paths.history, bg: '#f4e4c1', fg: '#162a23' },
+  { key: 'live', label: t.nav.live, href: paths.live, bg: '#a1c6e1', fg: '#162a23' },
+  { key: 'guides', label: t.nav.guides, href: paths.guides, bg: '#2a2785', fg: '#f4f2ea' },
+] as const;
+---
+
+<div class="explore-grid">
+  {tiles.map((tile) => (
+    <a class="explore-tile" href={resolveMediaUrl(tile.href)}>
+      <div class="explore-icon-box" style={`background:${tile.bg};color:${tile.fg};`}>
+        {tile.key === 'events' && (
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="7" y="11" width="34" height="30" rx="5" />
+            <path d="M16 6v8M32 6v8M7 20h34" />
+            <circle cx="18" cy="29" r="2" fill="currentColor" />
+            <circle cx="24" cy="29" r="2" fill="currentColor" />
+            <circle cx="30" cy="29" r="2" fill="currentColor" />
+          </svg>
+        )}
+        {tile.key === 'nature' && (
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 34c4-3 8-3 12 0s8 3 12 0 8-3 12 0" />
+            <path d="M6 40c4-3 8-3 12 0s8 3 12 0 8-3 12 0" />
+            <path d="M12 26l10-14 8 10 4-5 8 9" />
+          </svg>
+        )}
+        {tile.key === 'routes' && (
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="13" cy="34" r="6" />
+            <circle cx="35" cy="34" r="6" />
+            <path d="M13 34l9-14h10l3 14M22 20l-4-6h6" />
+          </svg>
+        )}
+        {tile.key === 'history' && (
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 38V20M22 38V20M34 38V20" />
+            <path d="M6 20h34l-3-7H9l-3 7z" />
+            <path d="M6 38h36" />
+          </svg>
+        )}
+        {tile.key === 'live' && (
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 22l16-12 16 12v18H8V22z" />
+            <path d="M19 40V28h10v12" />
+          </svg>
+        )}
+        {tile.key === 'guides' && (
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 12l11-4 10 4 11-4v28l-11 4-10-4-11 4V12z" />
+            <path d="M19 8v28M29 12v28" />
+          </svg>
+        )}
+      </div>
+      <span class="explore-label">{tile.label}</span>
+    </a>
+  ))}
+</div>
